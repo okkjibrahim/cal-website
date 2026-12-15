@@ -3,7 +3,7 @@ const endpoint="https://pexiziiayabopxhbizyn.supabase.co/functions/v1/cal-site-r
 const fallback="https://pexiziiayabopxhbizyn.supabase.co/storage/v1/object/public/cal-apk/releases/57/8f188f73-4687-42f2-81a7-18c3084a3ad4.apk";
 let newest=57,busy=false;
 function safe(d){
- return d&&d.format==="cal-site-release-v1"&&Number.isSafeInteger(d.version_code)&&d.version_code>=newest&&typeof d.version_name==="string"&&/^\d+\.\d+\.\d+-native$/.test(d.version_name)&&Number.isSafeInteger(d.size)&&d.size>0&&d.size<=32*1024*1024&&typeof d.notes==="string"&&d.notes.length<=3000&&(d.download_url===endpoint+"?download=1"||d.version_code===57&&d.download_url===fallback);
+ return d&&d.format==="cal-site-release-v1"&&Number.isSafeInteger(d.version_code)&&d.version_code>=newest&&typeof d.version_name==="string"&&/^\d+\.\d+\.\d+-native$/.test(d.version_name)&&Number.isSafeInteger(d.size)&&d.size>0&&d.size<=50000000&&typeof d.notes==="string"&&d.notes.length<=3000&&(d.download_url===endpoint+"?download=1"||d.version_code===57&&d.download_url===fallback);
 }
 async function refreshRelease(){
  if(busy||document.visibilityState==="hidden")return;
